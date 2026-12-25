@@ -6,7 +6,7 @@ import ResponsiveImage from '@/components/ResponsiveImage';
 const HorseCard = ({ name, image, story, onLearnMore }) => {
   return (
     <Reveal className="group">
-      <div onClick={onLearnMore} className="cursor-pointer bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:scale-105">
+      <div onClick={onLearnMore} className="cursor-pointer bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden">
         <div className="relative overflow-hidden h-[300px]">
           <ResponsiveImage
             src={image}
@@ -28,7 +28,7 @@ const HorseCard = ({ name, image, story, onLearnMore }) => {
 
           <Button
             onClick={onLearnMore}
-            className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold py-2 rounded-lg transition-all duration-300 transform hover:scale-105"
+            className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold py-2 rounded-lg transition-all duration-300"
           >
             Meet {name}
           </Button>

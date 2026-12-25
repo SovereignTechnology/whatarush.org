@@ -6,7 +6,7 @@ const GoogleReview = () => {
   const reviewUrl = 'https://search.google.com/local/writereview?placeid=ChIJX_mnAgDPfI8R135Dvanr4rs';
 
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-amber-50 via-white to-amber-50">
+    <section className="py-16 px-4">
       <div className="max-w-4xl mx-auto">
         <Reveal className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">
@@ -33,7 +33,7 @@ const GoogleReview = () => {
         <Reveal className="text-center">
           <Button
             asChild
-            className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold py-4 px-10 rounded-full text-lg transition-all duration-300 transform hover:scale-110 shadow-lg hover:shadow-xl"
+            className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold py-4 px-10 rounded-full text-lg transition-all duration-300 shadow-lg hover:shadow-xl"
           >
             <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
               <Star className="w-5 h-5 mr-2 fill-white" />

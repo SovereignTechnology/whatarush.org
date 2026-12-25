@@ -31,7 +31,7 @@ const horses = [
       '/images/horses/Congrejeto3.jpeg',
       '/images/horses/con.jpeg',
     ],
-    story: 'An elegant strided Freshian Horse. This species is known for their Knights in Shining Armor. They are the most handsome of Horses. Gentle and patient- ideal for beginners and intermediate riders. Calm demeanor, safe and confident riding experience.'
+    story: 'An elegant strided Friesian Horse. This species is known for their Knights in Shining Armor. They are the most handsome of Horses. Gentle and patient- ideal for beginners and intermediate riders. Calm demeanor, safe and confident riding experience.'
   },
   {
     name: 'Tequilla',
@@ -121,7 +121,7 @@ const HorseRidingSection = () => {
   };
 
   return (
-    <section id="horse-riding" className="py-16 px-4 bg-gradient-to-b from-amber-50 via-orange-50 to-amber-100">
+    <section id="horse-riding" className="py-16 px-4">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">

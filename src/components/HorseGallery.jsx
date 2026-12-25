@@ -100,7 +100,6 @@ const photoItems = [
 
 const GalleryCarousel = ({ items, type }) => {
   const [current, setCurrent] = useState(0);
-  const [direction, setDirection] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   // Heavy clips (beachride, video2, ...) show a poster + play button and only
@@ -202,7 +201,6 @@ const GalleryCarousel = ({ items, type }) => {
     const delay = slideDelayRef.current;
     const timer = setInterval(() => {
       slideDelayRef.current = 10000;
-      setDirection(1);
       setCurrent((prev) => (prev === items.length - 1 ? 0 : prev + 1));
     }, delay);
     return () => clearInterval(timer);
@@ -215,19 +213,16 @@ const GalleryCarousel = ({ items, type }) => {
 
   const goTo = useCallback((index) => {
     slideDelayRef.current = 20000;
-    setDirection(index > current ? 1 : -1);
     setCurrent(index);
-  }, [current]);
+  }, []);
 
   const goPrev = useCallback(() => {
     slideDelayRef.current = 20000;
-    setDirection(-1);
     setCurrent((prev) => (prev === 0 ? items.length - 1 : prev - 1));
   }, [items.length]);
 
   const goNext = useCallback(() => {
     slideDelayRef.current = 20000;
-    setDirection(1);
     setCurrent((prev) => (prev === items.length - 1 ? 0 : prev + 1));
   }, [items.length]);
 
@@ -255,16 +250,17 @@ const GalleryCarousel = ({ items, type }) => {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <div className="relative overflow-hidden rounded-2xl shadow-2xl bg-black aspect-[3/4] md:aspect-video">
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
+        <div className="relative overflow-hidden rounded-2xl shadow-lg bg-amber-100/40 aspect-[3/4] md:aspect-video">
+          {/* Photos crossfade. Videos take turns ("wait"): two mounted at once
+              would share mainVideoRef and could play over each other. */}
+          <AnimatePresence mode={type === 'video' ? 'wait' : 'sync'} initial={false}>
             <motion.div
               key={current}
-              custom={direction}
-              initial={{ x: direction > 0 ? 300 : -300, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: direction > 0 ? -300 : 300, opacity: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.35, ease: 'easeInOut' }}
-              className="w-full h-full"
+              className="absolute inset-0"
             >
               {type === 'video' ? (
                 item.heavy && !videoActivated ? (
@@ -317,17 +313,18 @@ const GalleryCarousel = ({ items, type }) => {
           </div>
         </div>
 
-        {/* Arrows */}
+        {/* Arrows: outside the frame only where there is room beside it, or they
+            make the page wider than the screen. */}
         <button
           onClick={goPrev}
-          className="absolute left-2 md:-left-14 top-1/2 -translate-y-1/2 z-10 w-9 h-9 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-white/90 shadow-lg hover:bg-teal-100 transition-all text-teal-700 hover:text-teal-900"
+          className="absolute left-2 xl:-left-14 top-1/2 -translate-y-1/2 z-10 w-9 h-9 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-white/90 shadow-lg hover:bg-teal-100 transition-all text-teal-700 hover:text-teal-900"
           aria-label="Previous"
         >
           <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
         </button>
         <button
           onClick={goNext}
-          className="absolute right-2 md:-right-14 top-1/2 -translate-y-1/2 z-10 w-9 h-9 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-white/90 shadow-lg hover:bg-teal-100 transition-all text-teal-700 hover:text-teal-900"
+          className="absolute right-2 xl:-right-14 top-1/2 -translate-y-1/2 z-10 w-9 h-9 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-white/90 shadow-lg hover:bg-teal-100 transition-all text-teal-700 hover:text-teal-900"
           aria-label="Next"
         >
           <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
@@ -345,7 +342,7 @@ const GalleryCarousel = ({ items, type }) => {
             aria-selected={i === current}
             aria-label={type === 'video' ? `Play video ${i + 1} of ${items.length}` : `View photo ${i + 1} of ${items.length}`}
             className={`cv-item flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-lg overflow-hidden border-2 transition-all ${
-              i === current ? 'border-teal-500 scale-105 shadow-md' : 'border-transparent opacity-60 hover:opacity-100'
+              i === current ? 'border-teal-500 shadow-md' : 'border-transparent opacity-60 hover:opacity-100'
             }`}
           >
             {type === 'video' ? (
@@ -428,7 +425,7 @@ const HorseGallery = () => {
   }, []);
 
   return (
-    <section id="horse-gallery" className="py-16 px-4 bg-gradient-to-b from-amber-50 via-orange-50 to-amber-100">
+    <section id="horse-gallery" className="py-16 px-4">
       <div className="max-w-5xl mx-auto">
         <Reveal className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">
@@ -448,7 +445,7 @@ const HorseGallery = () => {
             onClick={() => setTab('photos')}
             className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-lg transition-all duration-300 ${
               tab === 'photos'
-                ? 'bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-lg scale-105'
+                ? 'bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-lg'
                 : 'bg-white text-gray-600 hover:bg-teal-50 shadow'
             }`}
           >
@@ -462,7 +459,7 @@ const HorseGallery = () => {
             onClick={() => setTab('videos')}
             className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-lg transition-all duration-300 ${
               tab === 'videos'
-                ? 'bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-lg scale-105'
+                ? 'bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-lg'
                 : 'bg-white text-gray-600 hover:bg-teal-50 shadow'
             }`}
           >

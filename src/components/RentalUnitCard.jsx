@@ -9,14 +9,14 @@ const RentalUnitCard = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   const features = [
-    { icon: Users, text: 'Sleeps up to 5 guests', color: 'text-blue-600' },
-    { icon: Home, text: 'Fully Furnished', color: 'text-amber-600' },
-    { icon: DollarSign, text: 'American Standard', color: 'text-green-600' },
-    { icon: Car, text: 'Private Parking', color: 'text-slate-600' },
-    { icon: Wifi, text: 'Internet Included', color: 'text-indigo-600' },
-    { icon: Snowflake, text: 'Air Conditioning (AC)', color: 'text-cyan-600' },
-    { icon: Waves, text: 'Pool', color: 'text-teal-600' },
-    { icon: Umbrella, text: 'Direct Beach Access', color: 'text-orange-600' },
+    { icon: Users, text: 'Sleeps up to 5 guests' },
+    { icon: Home, text: 'Fully Furnished' },
+    { icon: DollarSign, text: 'American Standard' },
+    { icon: Car, text: 'Private Parking' },
+    { icon: Wifi, text: 'Internet Included' },
+    { icon: Snowflake, text: 'Air Conditioning (AC)' },
+    { icon: Waves, text: 'Pool' },
+    { icon: Umbrella, text: 'Direct Beach Access' },
   ];
 
   const pricing = [
@@ -24,19 +24,12 @@ const RentalUnitCard = () => {
   ];
 
   const paymentMethods = [
-    { icon: Banknote, text: 'Cash', color: 'text-green-600' },
-    { icon: Bitcoin, text: 'Bitcoin', color: 'text-orange-500' },
+    { icon: Banknote, text: 'Cash' },
+    { icon: Bitcoin, text: 'Bitcoin' },
   ];
 
   return (
     <Reveal className="bg-white rounded-xl shadow-lg p-8 h-full w-full">
-      <div className="mb-6">
-        <h3 className="text-3xl font-bold text-gray-800 mb-2">
-          The Cowboy Casita
-        </h3>
-        <p className="text-gray-600">Your perfect beachfront casita awaits</p>
-      </div>
-
       {/* Short Term Pricing */}
       <div className="mb-4">
         <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Short Term</p>
@@ -71,7 +64,7 @@ const RentalUnitCard = () => {
         <div className="flex gap-4">
           {paymentMethods.map((method) => (
             <div key={method.text} className="flex items-center gap-1.5">
-              <method.icon className={`w-4 h-4 ${method.color}`} />
+              <method.icon className="w-4 h-4 text-teal-600" />
               <span className="text-sm font-medium text-gray-700">{method.text}</span>
             </div>
           ))}
@@ -79,10 +72,10 @@ const RentalUnitCard = () => {
       </div>
 
       {/* Amenities */}
-      <div className="space-y-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 mb-8">
         {features.map((feature) => (
           <div key={feature.text} className="flex items-center gap-3 text-gray-700">
-            <feature.icon className={`w-5 h-5 ${feature.color}`} />
+            <feature.icon className="w-5 h-5 flex-shrink-0 text-teal-600" />
             <span>{feature.text}</span>
           </div>
         ))}
@@ -107,7 +100,7 @@ const RentalUnitCard = () => {
 
       <Button
         onClick={() => setContactOpen(true)}
-        className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold py-3 rounded-lg transition-all duration-300 transform hover:scale-105"
+        className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold py-3 rounded-lg transition-all duration-300"
       >
         Contact for Details
       </Button>

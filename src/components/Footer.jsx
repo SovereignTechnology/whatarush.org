@@ -67,7 +67,7 @@ const Footer = () => {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-gradient-to-br from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 p-3 rounded-full transition-all duration-300 transform hover:scale-110"
+                  className="bg-gradient-to-br from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 p-3 rounded-full transition-all duration-300"
                   aria-label={`Follow us on ${social.name}`}
                 >
                   <social.icon className="w-5 h-5" />

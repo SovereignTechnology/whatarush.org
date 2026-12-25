@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Reveal from '@/components/Reveal';
-import { Heart, GraduationCap, Users, MapPin, Clock, DollarSign } from 'lucide-react';
+import { Heart, GraduationCap, Users, MapPin, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ContactChoiceModal from '@/components/ContactChoiceModal';
 import { WA_MESSAGES } from '@/lib/contact';
@@ -9,35 +9,27 @@ const services = [
   {
     name: 'Guided Trail Rides',
     icon: MapPin,
-    price: '$60.00',
     priceLabel: '$60.00',
     duration: '1\u00BD to 2 hour session',
     description: 'Guided trail rides through scenic sugar cane fields, estuaries, and wooded trails. Necessary tack & equipment provided.',
-    color: 'from-emerald-500 to-green-500',
   },
   {
     name: 'Horse/Human Therapy Sessions',
     icon: Heart,
-    price: 'custom',
     priceLabel: 'Customized Package',
     description: 'Therapeutic sessions connecting horses and humans for healing and growth. Packages built for your individual needs — contact us for details.',
-    color: 'from-rose-500 to-pink-500',
   },
   {
     name: 'Horsemanship Training Lessons',
     icon: GraduationCap,
-    price: 'custom',
     priceLabel: 'Customized Package',
     description: 'Learn the art of horsemanship from experienced trainers. Packages built for your individual needs — contact us for details.',
-    color: 'from-amber-500 to-orange-500',
   },
   {
     name: 'Riding Lessons',
     icon: Users,
-    price: 'custom',
     priceLabel: 'Customized Package',
     description: 'Structured riding lessons for all skill levels. Packages built for your individual needs — contact us for details.',
-    color: 'from-teal-500 to-cyan-500',
   },
 ];
 
@@ -45,7 +37,7 @@ const ServicesSection = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <section id="services" className="py-16 px-4 bg-gradient-to-b from-amber-100 via-orange-50 to-amber-50">
+    <section id="services" className="py-16 px-4">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">
@@ -59,10 +51,10 @@ const ServicesSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service) => (
             <Reveal key={service.name}>
-              <div className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:scale-105 h-full flex flex-col">
-                <div className={`bg-gradient-to-r ${service.color} p-6 text-center`}>
+              <div className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden h-full flex flex-col">
+                <div className="bg-gradient-to-r from-teal-500 to-cyan-600 p-6 text-center">
                   <service.icon className="w-12 h-12 text-white mx-auto mb-2" />
-                  <h3 className="text-xl font-bold text-white">
+                  <h3 className="text-xl font-bold text-white md:min-h-[3.5rem] flex items-center justify-center">
                     {service.name}
                   </h3>
                 </div>
@@ -80,15 +72,14 @@ const ServicesSection = () => {
                   )}
 
                   <div className="flex items-center gap-2 mb-4">
-                    {service.price !== 'custom' && <DollarSign className="w-5 h-5 text-green-600" />}
-                    <span className={`text-lg font-bold ${service.price === 'custom' ? 'text-teal-600' : service.price ? 'text-green-600' : 'text-gray-400 italic'}`}>
+                    <span className="text-lg font-bold text-teal-600">
                       {service.priceLabel}
                     </span>
                   </div>
 
                   <Button
                     onClick={() => setContactOpen(true)}
-                    className={`w-full bg-gradient-to-r ${service.color} text-white font-semibold py-2 rounded-lg transition-all duration-300 transform hover:scale-105`}
+                    className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold py-2 rounded-lg transition-all duration-300"
                   >
                     Contact Us
                   </Button>

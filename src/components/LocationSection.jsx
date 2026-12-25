@@ -6,11 +6,11 @@ import ResponsiveImage from '@/components/ResponsiveImage';
 
 const LocationSection = ({ title, mapUrl, image, imageAlt, imageWidth, imageHeight }) => {
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-white to-amber-50/30">
+    <section className="py-16 px-4">
       <div className={image ? "max-w-6xl mx-auto" : "max-w-4xl mx-auto"}>
         <Reveal className="bg-white rounded-xl shadow-xl overflow-hidden border border-amber-100">
           <div className={image ? "flex flex-col md:flex-row" : ""}>
-            <div className={`p-8 md:p-12 text-center bg-gradient-to-br from-amber-50 to-orange-50/50 flex flex-col items-center justify-center ${image ? "md:w-1/2" : "w-full"}`}>
+            <div className={`p-8 md:p-12 text-center flex flex-col items-center justify-center ${image ? "md:w-1/2" : "w-full"}`}>
               <div className="flex justify-center mb-6">
                 <div className="bg-white p-4 rounded-full shadow-md">
                   <MapPin className="w-8 h-8 text-teal-600" />
@@ -23,7 +23,7 @@ const LocationSection = ({ title, mapUrl, image, imageAlt, imageWidth, imageHeig
 
               <Button
                 asChild
-                className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold py-6 px-8 rounded-full text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 group"
+                className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold py-6 px-8 rounded-full text-lg transition-all duration-300 shadow-lg hover:shadow-xl group"
               >
                 <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                   <span>View on Google Maps</span>

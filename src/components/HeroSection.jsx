@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import ContactChoiceModal from '@/components/ContactChoiceModal';
 import HeroVideo from '@/components/HeroVideo';
 
 const HeroSection = () => {
@@ -8,6 +10,7 @@ const HeroSection = () => {
   // absent from the SSG snapshot (effects don't run server-side) and appears
   // only after the client hydrates and the window `load` fires.
   const [showVideo, setShowVideo] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -64,8 +67,17 @@ const HeroSection = () => {
           <p className="animate-hero-rise-sm anim-delay-600 text-lg md:text-xl text-white/90 font-light tracking-wide mt-4">
             Scenic sugar cane fields, estuaries and guided wooded trail rides.
           </p>
+
+          <Button
+            onClick={() => setContactOpen(true)}
+            className="animate-hero-rise-sm anim-delay-800 mt-8 h-12 px-10 text-lg font-bold rounded-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white shadow-lg transition-all duration-300"
+          >
+            Book a Ride
+          </Button>
         </div>
       </div>
+
+      <ContactChoiceModal open={contactOpen} onOpenChange={setContactOpen} />
 
       {/* Scroll Indicator */}
       <button

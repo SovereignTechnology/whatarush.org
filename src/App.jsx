@@ -229,10 +229,10 @@ const BookingCta = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <div className="py-8 text-center bg-gradient-to-b from-amber-50 to-amber-100">
+    <div className="py-8 text-center">
       <Button
         onClick={() => setContactOpen(true)}
-        className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold py-4 px-12 rounded-full text-lg transition-all duration-300 transform hover:scale-110 shadow-lg hover:shadow-xl"
+        className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold py-4 px-12 rounded-full text-lg transition-all duration-300 shadow-lg hover:shadow-xl"
       >
         Contact for Booking
       </Button>
@@ -271,7 +271,7 @@ function App() {
         Skip to main content
       </a>
 
-      <div id="home" className="scroll-smooth">
+      <div id="home" className="bg-amber-50">
         <Navigation />
         <HeroSection />
         <div id="main-content"><HorseRidingSection /></div>

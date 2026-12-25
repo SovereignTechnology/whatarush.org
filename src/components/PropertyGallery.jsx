@@ -17,6 +17,10 @@ const images = [
   { src: '/images/property/casita-bathroom.jpeg', label: 'Bathroom' },
 ];
 
+// These two take two rows each, so 10 photos fill 12 cells: 3x4 on wide screens,
+// 2x6 on phones, with no gap at the end.
+const TALL = new Set([0, 7]);
+
 const PropertyGallery = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [fullscreen, setFullscreen] = useState(null);
@@ -34,25 +38,25 @@ const PropertyGallery = () => {
 
   return (
     <>
-      <div className="h-full overflow-y-scroll rounded-xl border border-gray-200 bg-white shadow-inner p-3">
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div className="h-full rounded-xl bg-white shadow-lg p-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 lg:h-full lg:grid-rows-4">
           {images.map((image, index) => (
             <div
               key={index}
-              className="cv-item aspect-square relative overflow-hidden rounded-lg shadow-md cursor-pointer"
+              className={`cv-item relative overflow-hidden rounded-lg cursor-pointer ${
+                TALL.has(index) ? 'row-span-2' : 'aspect-square lg:aspect-auto'
+              }`}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
               onClick={() => setFullscreen(index)}
             >
-              <div className="h-full overflow-hidden">
+              <div className="absolute inset-0">
                 <ResponsiveImage
                   src={image.src}
                   alt={`${image.label} at The Cowboy Casita beachfront property`}
                   sizes="(max-width: 768px) 50vw, 33vw"
                   loading="lazy"
-                  className={`w-full h-full object-cover transition-transform duration-500 ${
-                    hoveredIndex === index ? 'scale-110' : 'scale-100'
-                  }`}
+                  className="w-full h-full object-cover"
                 />
               </div>
 
