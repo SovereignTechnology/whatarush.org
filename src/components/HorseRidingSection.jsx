@@ -1,8 +1,9 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import HorseCard from './HorseCard';
+import HorsePhotos from './HorsePhotos';
 import { Button } from '@/components/ui/button';
-import ResponsiveImage from '@/components/ResponsiveImage';
+import Reveal from '@/components/Reveal';
 
 const horses = [
   {
@@ -71,15 +72,6 @@ const HorseRidingSection = () => {
 
   const isExpanded = expandedIndex !== null;
 
-  // Single global tick that drives all horse card image changes in sync
-  const [imgTick, setImgTick] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setImgTick((prev) => prev + 1);
-    }, 9000);
-    return () => clearInterval(timer);
-  }, []);
-
   const openExpanded = useCallback((index) => {
     setDirection(0);
     setExpandedIndex(index);
@@ -131,20 +123,14 @@ const HorseRidingSection = () => {
   return (
     <section id="horse-riding" className="py-16 px-4 bg-gradient-to-b from-amber-50 via-orange-50 to-amber-100">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
+        <Reveal className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">
             Meet Our Horses
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Discover the unique personalities and stories of our magnificent companions
           </p>
-        </motion.div>
+        </Reveal>
 
         {/* Original Grid - always visible */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -152,10 +138,8 @@ const HorseRidingSection = () => {
             <HorseCard
               key={horse.name}
               name={horse.name}
-              images={horse.images}
-              imgTick={imgTick}
+              image={horse.images[0]}
               story={horse.story}
-              index={index}
               onLearnMore={() => openExpanded(index)}
             />
           ))}
@@ -208,14 +192,12 @@ const HorseRidingSection = () => {
                     >
                       {/* Expanded Image */}
                       <div className="relative overflow-hidden h-[450px]">
-                        <ResponsiveImage
-                          src={horses[expandedIndex].images[imgTick % horses[expandedIndex].images.length]}
-                          alt={`${horses[expandedIndex].name} - Beautiful horse at What A Rush Riding Stables`}
-                          sizes="(max-width: 768px) 100vw, 672px"
-                          className="w-full h-full object-cover transition-opacity duration-700"
+                        <HorsePhotos
+                          name={horses[expandedIndex].name}
+                          images={horses[expandedIndex].images}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                        <div className="absolute bottom-0 left-0 right-0 p-6">
+                        <div className="absolute inset-0 z-[2] bg-gradient-to-t from-black/50 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 z-[2] p-6">
                           <h3 className="text-4xl font-bold text-white drop-shadow-lg">
                             {horses[expandedIndex].name}
                           </h3>

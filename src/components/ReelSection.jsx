@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Volume2, VolumeX } from 'lucide-react';
+import Reveal from '@/components/Reveal';
 
 const VIDEO_SRC = '/images/gallery/videos/reel.mp4';
 const VIDEO_POSTER = '/images/gallery/videos/posters/reel.webp';
@@ -103,27 +103,17 @@ const ReelSection = () => {
   return (
     <section id="reel" className="py-16 px-4 bg-gradient-to-b from-amber-100 via-orange-50 to-amber-100">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
+        <Reveal className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">
             Watch Our Reel
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             A quick look at life at What A Rush
           </p>
-        </motion.div>
+        </Reveal>
 
-        <motion.div
+        <div
           ref={boxRef}
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
           // Width = the narrower of the container and what 85% of the viewport
           // height allows at 9:16, so the player is as tall as fits on screen
           // (no letterbox bars) and still fills the width on phones. Fullscreen
@@ -175,7 +165,7 @@ const ReelSection = () => {
               )}
             </button>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

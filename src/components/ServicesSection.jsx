@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import Reveal from '@/components/Reveal';
 import { Heart, GraduationCap, Users, MapPin, Clock, DollarSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ContactChoiceModal from '@/components/ContactChoiceModal';
@@ -45,32 +45,20 @@ const ServicesSection = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <section id="services" className="cv-section py-16 px-4 bg-gradient-to-b from-amber-100 via-orange-50 to-amber-50">
+    <section id="services" className="py-16 px-4 bg-gradient-to-b from-amber-100 via-orange-50 to-amber-50">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
+        <Reveal className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">
             We Offer
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Discover our range of horseback experiences in beautiful El Salvador
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.name}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-            >
+          {services.map((service) => (
+            <Reveal key={service.name}>
               <div className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:scale-105 h-full flex flex-col">
                 <div className={`bg-gradient-to-r ${service.color} p-6 text-center`}>
                   <service.icon className="w-12 h-12 text-white mx-auto mb-2" />
@@ -106,7 +94,7 @@ const ServicesSection = () => {
                   </Button>
                 </div>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

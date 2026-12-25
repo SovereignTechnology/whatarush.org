@@ -1,10 +1,13 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Play, X, Camera, Video } from 'lucide-react';
+import Reveal from '@/components/Reveal';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import { shuffle, videos } from '@/lib/galleryMedia';
+import { preloadImage } from '@/lib/utils';
 
 const galleryPhotos = '/images/gallery/photos';
+const PHOTO_SIZES = '(max-width: 768px) 100vw, 1024px';
 
 const identity = (x) => x;
 
@@ -120,8 +123,7 @@ const GalleryCarousel = ({ items, type }) => {
       const item = items[(current + offset + items.length) % items.length];
       if (!item) return;
       if (type === 'image') {
-        const img = new Image();
-        img.src = item.src;
+        preloadImage(item.src, PHOTO_SIZES);
       } else if (!item.heavy) {
         // Heavy clips are click-to-load; never prefetch them.
         const link = document.createElement('link');
@@ -180,10 +182,17 @@ const GalleryCarousel = ({ items, type }) => {
       isFirstRender.current = false;
       return;
     }
+    const strip = thumbsRef.current;
     const thumb = thumbRefs.current[current];
-    if (thumb && thumbsRef.current) {
-      thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
+    if (!strip || !thumb) return;
+    // Scroll the strip itself. scrollIntoView() also scrolls the page whenever
+    // the strip is off screen, so every slide change yanked the visitor down.
+    const stripBox = strip.getBoundingClientRect();
+    const thumbBox = thumb.getBoundingClientRect();
+    strip.scrollBy({
+      left: thumbBox.left + thumbBox.width / 2 - (stripBox.left + stripBox.width / 2),
+      behavior: 'smooth',
+    });
   }, [current]);
 
   // Auto-slideshow for photos only, disabled in fullscreen or when not visible.
@@ -247,7 +256,7 @@ const GalleryCarousel = ({ items, type }) => {
         onTouchEnd={handleTouchEnd}
       >
         <div className="relative overflow-hidden rounded-2xl shadow-2xl bg-black aspect-[3/4] md:aspect-video">
-          <AnimatePresence mode="wait" custom={direction}>
+          <AnimatePresence mode="wait" initial={false} custom={direction}>
             <motion.div
               key={current}
               custom={direction}
@@ -294,7 +303,7 @@ const GalleryCarousel = ({ items, type }) => {
                 <ResponsiveImage
                   src={item.src}
                   alt={item.alt || 'Gallery photo at What A Rush Riding Stables'}
-                  sizes="(max-width: 768px) 100vw, 1024px"
+                  sizes={PHOTO_SIZES}
                   onClick={openFullscreen}
                   className="w-full h-full object-contain cursor-pointer"
                 />
@@ -421,20 +430,14 @@ const HorseGallery = () => {
   return (
     <section id="horse-gallery" className="py-16 px-4 bg-gradient-to-b from-amber-50 via-orange-50 to-amber-100">
       <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-10"
-        >
+        <Reveal className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">
             Gallery
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Explore our horses, rides, and beautiful surroundings
           </p>
-        </motion.div>
+        </Reveal>
 
         {/* Tabs */}
         <div className="flex justify-center gap-4 mb-8" role="tablist" aria-label="Gallery media type">

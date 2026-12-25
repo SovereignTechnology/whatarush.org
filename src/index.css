@@ -34,8 +34,16 @@
   }
 }
 
-* {
+html {
   scroll-behavior: smooth;
+  /* Keeps section headings clear of the fixed nav when a menu link jumps to them. */
+  scroll-padding-top: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -63,11 +71,20 @@ body {
   }
 }
 
-/* Smooth transitions */
-* {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+/* Scroll reveal (see components/Reveal.jsx) */
+[data-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-reveal='shown'] {
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal='pending'] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Custom scrollbar */
@@ -114,6 +131,10 @@ body {
   from { opacity: 0; transform: scale(0.9); }
   to   { opacity: 1; transform: scale(1); }
 }
+@keyframes photo-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 /* Keeps the -50% X (the button is centered with left-1/2 + -translate-x-1/2);
    an unqualified translateY here would drop that centering mid-animation. Under
    reduced motion the animation is disabled and the Tailwind -translate-x-1/2
@@ -129,6 +150,7 @@ body {
 .animate-hero-rise-sm   { animation: hero-rise-sm 0.8s ease-out both; }
 .animate-hero-pop       { animation: hero-pop 0.8s ease-out both; }
 .animate-scroll-hint    { animation: scroll-hint 1.8s ease-in-out infinite; }
+.animate-photo-in       { animation: photo-in 0.8s ease-in-out both; }
 
 /* animation-delay helpers (Tailwind's delay-* utilities set transition-delay,
    not animation-delay, so these are named distinctly to avoid collision). */
@@ -151,13 +173,10 @@ body {
 /* Cap iOS Safari's decoded-image memory. content-visibility:auto skips layout,
    paint, and image decode for offscreen subtrees (and lets the browser reclaim
    their decoded bitmaps), while keeping the content in the DOM so it is still
-   crawled/indexed. Applied to below-the-fold sections and to long image lists
-   (gallery thumbnails, property grid) so the page's ~95 images are not all
-   decoded at once — which was blanking images on iPhone. */
-.cv-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
-}
+   crawled/indexed. Applied to the long image lists (gallery thumbnails, property
+   grid) so their images are not all decoded at once, which was blanking images on
+   iPhone. Only use it on boxes with a fixed size or aspect ratio: anything sized
+   by its content collapses while skipped and makes the page jump on scroll. */
 .cv-item {
   content-visibility: auto;
 }

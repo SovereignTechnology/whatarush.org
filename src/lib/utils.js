@@ -21,3 +21,19 @@ export function srcSet(src, ext) {
 		.map((w) => `${encodeURI(`${base}-${w}.${ext}`)} ${w}w`)
 		.join(', ');
 }
+
+// Warm the cache with the exact file <ResponsiveImage> will pick. Loading the
+// bare original instead would fetch a big JPEG that is never shown.
+export function preloadImage(src, sizes) {
+	const picture = document.createElement('picture');
+	for (const ext of ['avif', 'webp']) {
+		const source = document.createElement('source');
+		source.type = `image/${ext}`;
+		source.sizes = sizes;
+		source.srcset = srcSet(src, ext);
+		picture.append(source);
+	}
+	const img = document.createElement('img');
+	picture.append(img);
+	img.src = src;
+}

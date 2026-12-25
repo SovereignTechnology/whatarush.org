@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import Reveal from '@/components/Reveal';
 import { Users, Car, Snowflake, Waves, Umbrella, MapPin, DollarSign, Wifi, Zap, Home, Bitcoin, Banknote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ContactChoiceModal from '@/components/ContactChoiceModal';
@@ -29,13 +29,7 @@ const RentalUnitCard = () => {
   ];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -50 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
-      className="bg-white rounded-xl shadow-lg p-8 h-full w-full"
-    >
+    <Reveal className="bg-white rounded-xl shadow-lg p-8 h-full w-full">
       <div className="mb-6">
         <h3 className="text-3xl font-bold text-gray-800 mb-2">
           The Cowboy Casita
@@ -86,18 +80,11 @@ const RentalUnitCard = () => {
 
       {/* Amenities */}
       <div className="space-y-4 mb-8">
-        {features.map((feature, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="flex items-center gap-3 text-gray-700"
-          >
+        {features.map((feature) => (
+          <div key={feature.text} className="flex items-center gap-3 text-gray-700">
             <feature.icon className={`w-5 h-5 ${feature.color}`} />
             <span>{feature.text}</span>
-          </motion.div>
+          </div>
         ))}
       </div>
 
@@ -130,7 +117,7 @@ const RentalUnitCard = () => {
         onOpenChange={setContactOpen}
         whatsappMessage={WA_MESSAGES.casita}
       />
-    </motion.div>
+    </Reveal>
   );
 };
 

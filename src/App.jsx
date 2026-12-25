@@ -283,6 +283,8 @@ function App() {
           mapUrl="https://maps.app.goo.gl/8DDUbCdor8oBKjEm7"
           image="/images/location/sign.jpeg"
           imageAlt="What A Rush Riding Stables sign at Playa Cangrejera, El Salvador"
+          imageWidth={3024}
+          imageHeight={4032}
         />
         <MeetTheOwners />
         <BookingCta />

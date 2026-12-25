@@ -39,12 +39,12 @@ const PropertyGallery = () => {
           {images.map((image, index) => (
             <div
               key={index}
-              className="cv-item relative overflow-hidden rounded-lg shadow-md cursor-pointer"
+              className="cv-item aspect-square relative overflow-hidden rounded-lg shadow-md cursor-pointer"
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
               onClick={() => setFullscreen(index)}
             >
-              <div className="aspect-square overflow-hidden">
+              <div className="h-full overflow-hidden">
                 <ResponsiveImage
                   src={image.src}
                   alt={`${image.label} at The Cowboy Casita beachfront property`}

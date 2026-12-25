@@ -1,33 +1,21 @@
-import { motion } from 'framer-motion';
+import Reveal from '@/components/Reveal';
 import ResponsiveImage from '@/components/ResponsiveImage';
 
 const MeetTheOwners = () => {
   return (
-    <section id="meet-the-owners" className="cv-section py-16 px-4 bg-gradient-to-b from-amber-50 via-orange-50 to-amber-100">
+    <section id="meet-the-owners" className="py-16 px-4 bg-gradient-to-b from-amber-50 via-orange-50 to-amber-100">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
+        <Reveal className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-teal-700 bg-clip-text text-transparent">
             Meet the Owners
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Shawn and D'Arcy Burke with over 30 years of Horsemanship Experience and Training
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="rounded-2xl overflow-hidden shadow-xl"
-          >
+          <Reveal className="rounded-2xl overflow-hidden shadow-xl">
             <ResponsiveImage
               src="/images/owners/shawn&Darcy.jpeg"
               alt="Shawn and D'Arcy"
@@ -35,15 +23,9 @@ const MeetTheOwners = () => {
               loading="lazy"
               className="w-full h-[464px] object-cover object-top"
             />
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="rounded-2xl overflow-hidden shadow-xl"
-          >
+          <Reveal className="rounded-2xl overflow-hidden shadow-xl">
             <ResponsiveImage
               src="/images/owners/cowboyandcowgirl.jpeg"
               alt="Shawn and D'Arcy — Cowboy and Cowgirl"
@@ -51,7 +33,7 @@ const MeetTheOwners = () => {
               loading="lazy"
               className="w-full h-[464px] object-cover"
             />
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

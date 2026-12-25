@@ -1,20 +1,14 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import Reveal from '@/components/Reveal';
 import { MapPin, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ResponsiveImage from '@/components/ResponsiveImage';
 
-const LocationSection = ({ title, mapUrl, image, imageAlt }) => {
+const LocationSection = ({ title, mapUrl, image, imageAlt, imageWidth, imageHeight }) => {
   return (
-    <section className="cv-section py-16 px-4 bg-gradient-to-b from-white to-amber-50/30">
+    <section className="py-16 px-4 bg-gradient-to-b from-white to-amber-50/30">
       <div className={image ? "max-w-6xl mx-auto" : "max-w-4xl mx-auto"}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="bg-white rounded-xl shadow-xl overflow-hidden border border-amber-100"
-        >
+        <Reveal className="bg-white rounded-xl shadow-xl overflow-hidden border border-amber-100">
           <div className={image ? "flex flex-col md:flex-row" : ""}>
             <div className={`p-8 md:p-12 text-center bg-gradient-to-br from-amber-50 to-orange-50/50 flex flex-col items-center justify-center ${image ? "md:w-1/2" : "w-full"}`}>
               <div className="flex justify-center mb-6">
@@ -45,12 +39,14 @@ const LocationSection = ({ title, mapUrl, image, imageAlt }) => {
                   alt={imageAlt || title}
                   sizes="(max-width: 768px) 100vw, 50vw"
                   loading="lazy"
+                  width={imageWidth}
+                  height={imageHeight}
                   className="w-full h-full object-cover"
                 />
               </div>
             )}
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );
