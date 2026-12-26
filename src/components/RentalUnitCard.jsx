@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Reveal from '@/components/Reveal';
-import { Users, Car, Snowflake, Waves, Umbrella, MapPin, DollarSign, Wifi, Zap, Home, Bitcoin, Banknote } from 'lucide-react';
+import { Bed, Bath, Waves, MapPin, DollarSign, Wifi, Zap, Home, Bitcoin, Banknote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ContactChoiceModal from '@/components/ContactChoiceModal';
 import { WA_MESSAGES } from '@/lib/contact';
@@ -9,18 +9,20 @@ const RentalUnitCard = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   const features = [
-    { icon: Users, text: 'Sleeps up to 5 guests' },
+    { icon: Bed, text: '1 Bedroom' },
+    { icon: Bath, text: '1 Bathroom' },
+    { icon: MapPin, text: 'Beachfront - La Libertad' },
+    { icon: Waves, text: 'Pool' },
     { icon: Home, text: 'Fully Furnished' },
     { icon: DollarSign, text: 'American Standard' },
-    { icon: Car, text: 'Private Parking' },
-    { icon: Wifi, text: 'Internet Included' },
-    { icon: Snowflake, text: 'Air Conditioning (AC)' },
-    { icon: Waves, text: 'Pool' },
-    { icon: Umbrella, text: 'Direct Beach Access' },
+    { icon: Wifi, text: 'Starlink Internet Included' },
+    { icon: Zap, text: 'Utilities Included for Short-Term Stays' },
   ];
 
   const pricing = [
-    { label: 'By the night', price: '$180.00 USD' },
+    { label: 'By the night', price: '$250.00 USD' },
+    { label: 'By the week', price: '$1,500.00 USD' },
+    { label: 'By the month', price: '$3,700.00 USD' },
   ];
 
   const paymentMethods = [
@@ -52,7 +54,7 @@ const RentalUnitCard = () => {
           <div className="flex justify-between items-baseline">
             <span className="text-gray-600">1 Year Lease</span>
             <span className="text-lg font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">
-              $1,000.00 USD / month
+              $1,500.00 USD / month
             </span>
           </div>
         </div>
@@ -86,7 +88,7 @@ const RentalUnitCard = () => {
         <div className="flex items-start gap-2">
           <Zap className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
           <p className="text-sm text-gray-600">
-            <span className="font-semibold text-gray-700">Short-term stays</span> — electricity included in the nightly rate.
+            <span className="font-semibold text-gray-700">Short-term stays</span> — electricity included in nightly &amp; weekly rates.
             <br />
             <span className="font-semibold text-gray-700">Long-term lease</span> — electricity billed separately based on usage.
           </p>
@@ -108,7 +110,7 @@ const RentalUnitCard = () => {
       <ContactChoiceModal
         open={contactOpen}
         onOpenChange={setContactOpen}
-        whatsappMessage={WA_MESSAGES.casita}
+        whatsappMessage={WA_MESSAGES.palapa}
       />
     </Reveal>
   );
